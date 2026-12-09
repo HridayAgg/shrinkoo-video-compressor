@@ -175,6 +175,19 @@ the downloaded blob decodes cleanly with the native FFmpeg binary. Regenerate
 the sample or brand images with `npm run sample` / `npm run assets`
 (`ffmpeg-static` and Chromium are dev dependencies).
 
+Measured on the development machine (headless Chromium, WASM encode, native
+FFmpeg full decode):
+
+| Input | Target | Output | Saved |
+|---|---|---|---|
+| `public/sample.mp4` (1,775,000 B, audio) | 1 MB | 986,306 B | 44% |
+| `public/sample.mp4` (1,775,000 B, audio) | 16 MB | 986,306 B | 44% |
+| silent variant (1,732,044 B) | 1 MB | 921,372 B | 47% |
+
+The 16 MB run lands on the same file because the CRF ceiling, not the target
+cap, decides the quality for this short clip. Exact numbers vary by input and
+device.
+
 CI runs install, typecheck, lint, unit tests, build and the static smoke check on
 every push and pull request. See `.github/workflows/ci.yml`.
 
