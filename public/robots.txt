@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hridayagg.github.io/shrinkoo-video-compressor/sitemap.xml
